@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b11">
+<title>بِع معانا | كايتو</title>
+<meta name="description" content="اعرض منتجك الرقمي في متجر كايتو — ابعت التفاصيل وفريقنا يرد عليك على واتساب.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%237c5cff'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23080b11' font-family='Arial' font-weight='bold'>K</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="row">
+    <a class="brand" href="index.html">
+      <span class="mark">K</span>
+      <span>كايتو<small>البروفيسور</small></span>
+    </a>
+    <div class="spacer"></div>
+    <a class="cart-btn" href="index.html">↩ رجوع للمتجر</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="padding-bottom:0">
+    <h1>بِع منتجك <span class="grad">معانا</span></h1>
+    <p>عندك صور، كود، قالب، أو ملف رقمي تعرضه للبيع؟ املأ البيانات تحت وهتتفتح رسالة واتساب جاهزة — ابعت وصاحب المتجر يرد عليك.</p>
+  </section>
+
+  <div class="note">
+    املأ البيانات بدقة: الاسم، نوع المنتج، وصف قصير، والسعر اللي انت عايزه. كل ما كانت البيانات أوضح، الرد يكون أسرع.
+  </div>
+
+  <form class="form-card" id="sellForm" novalidate>
+    <div class="field">
+      <label for="name">اسمك</label>
+      <input id="name" name="name" type="text" placeholder="مثال: أحمد" required>
+    </div>
+
+    <div class="field">
+      <label for="contact">رقم الواتساب بتاعك</label>
+      <input id="contact" name="contact" type="tel" inputmode="tel" placeholder="مثال: 01026091617" required>
+      <small>هنرد على نفس الرقم ده.</small>
+    </div>
+
+    <div class="field">
+      <label for="type">نوع المنتج</label>
+      <select id="type" name="type">
+        <option>صور / تصاميم</option>
+        <option>كود بايثون</option>
+        <option>كود HTML / CSS</option>
+        <option>كود JavaScript</option>
+        <option>قالب موقع أو متجر</option>
+        <option>ملف رقمي تاني</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="title">اسم المنتج</label>
+      <input id="title" name="title" type="text" placeholder="مثال: حزمة 20 خلفية للتصميم" required>
+    </div>
+
+    <div class="field">
+      <label for="desc">وصف قصير</label>
+      <textarea id="desc" name="desc" placeholder="المنتج بيعمل إيه؟ كام ملف؟ لمين مناسب؟" required></textarea>
+    </div>
+
+    <div class="field">
+      <label for="price">السعر اللي عايزه (ج.م)</label>
+      <input id="price" name="price" type="number" inputmode="numeric" min="0" step="1" placeholder="مثال: 150" required>
+    </div>
+
+    <button class="btn btn-primary" type="submit" style="width:100%">إرسال الطلب على واتساب</button>
+    <div class="hint">مفيش رفع ملفات هنا — الملفات تتبعت على واتساب بعد ما نتفق.</div>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap"><b>كايتو · البروفيسور</b> — متجر المنتجات الرقمية</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var WA = (window.KAITO_WHATSAPP || "201026091617");
+  var form = document.getElementById("sellForm");
+  var toastEl = document.getElementById("toast");
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    setTimeout(function () { toastEl.classList.remove("on"); }, 2400);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    if (!v("name") || !v("contact") || !v("title") || !v("desc") || !v("price")) {
+      toast("كمّل كل الخانات المطلوبة");
+      return;
+    }
+    var msg = [
+      "السلام عليكم 👋",
+      "عايز أعرض منتج في متجر كايتو:",
+      "",
+      "الاسم: " + v("name"),
+      "واتساب: " + v("contact"),
+      "نوع المنتج: " + document.getElementById("type").value,
+      "اسم المنتج: " + v("title"),
+      "الوصف: " + v("desc"),
+      "السعر المقترح: " + v("price") + " ج.م"
+    ].join("\n");
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
+  });
+})();
+</script>
+</body>
+</html>
