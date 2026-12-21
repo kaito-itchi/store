@@ -4,65 +4,125 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تنصيب جانكو | JANKO</title>
-<meta name="description" content="صفحة تنصيب بوت جانكو على واتساب">
+<meta name="description" content="نصّب بوت جانكو على رقمك في خطوتين">
 <style>
   :root{
-    --bg:#0b111a; --card:#121b27; --line:#1e2b3c; --mint:#5fe3b0; --txt:#e8eef7; --dim:#93a4bb;
+    --black:#08090b; --panel:#121316; --panel2:#191b1f;
+    --red:#e11d2e; --red2:#ff3b4e; --line:#2a2c31; --txt:#f2f4f7; --dim:#9aa1ac;
   }
   *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
   body{
-    margin:0; background:radial-gradient(1200px 600px at 50% -10%, #162335 0%, var(--bg) 60%);
+    background:
+      radial-gradient(900px 500px at 50% -15%, rgba(225,29,46,.22), transparent 60%),
+      radial-gradient(700px 400px at 100% 100%, rgba(225,29,46,.10), transparent 60%),
+      var(--black);
     color:var(--txt); font-family:'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
-    min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    min-height:100vh; padding:26px 18px 40px;
   }
-  .wrap{width:100%; max-width:520px}
-  .logo{width:96px; height:96px; margin:0 auto 18px; display:block; border-radius:22px; background:#0f1824; border:1px solid var(--line); object-fit:cover}
-  h1{font-size:26px; margin:0 0 6px; text-align:center; letter-spacing:.5px}
-  .sub{color:var(--dim); text-align:center; font-size:14px; margin:0 0 26px; line-height:1.7}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; margin-bottom:16px}
+  .wrap{max-width:540px; margin:0 auto}
+  .logo{width:104px;height:104px;display:block;margin:6px auto 16px;border-radius:26px;
+        border:1px solid var(--line); background:#0d0e11; object-fit:cover;
+        box-shadow:0 0 0 1px rgba(225,29,46,.25), 0 18px 45px rgba(225,29,46,.18)}
+  h1{font-size:30px; margin:0 0 8px; text-align:center; font-weight:800; letter-spacing:.5px}
+  h1 span{color:var(--red2)}
+  .sub{color:var(--dim); text-align:center; font-size:14px; margin:0 0 26px; line-height:1.8}
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid var(--line); border-radius:20px; padding:20px; margin-bottom:16px;
+    box-shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  .card h2{font-size:15px; margin:0 0 14px; color:var(--red2); font-weight:800; letter-spacing:.4px}
+  label{display:block; font-size:13px; color:var(--dim); margin:0 0 8px}
+  .field{display:flex; gap:8px; margin-bottom:14px}
+  .code{
+    width:88px; text-align:center; font-size:16px; font-weight:700;
+    background:#0c0d10; color:var(--txt); border:1px solid var(--line); border-radius:14px; padding:14px 6px;
+  }
+  input[type=tel]{
+    flex:1; font-size:17px; font-weight:700; letter-spacing:1px;
+    background:#0c0d10; color:var(--txt); border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+  }
+  input:focus{outline:none; border-color:var(--red); box-shadow:0 0 0 3px rgba(225,29,46,.18)}
   .btn{
-    display:flex; align-items:center; justify-content:center; gap:10px;
-    width:100%; padding:15px 18px; border-radius:14px; font-size:16px; font-weight:700;
-    text-decoration:none; margin-bottom:10px; border:1px solid transparent; transition:.15s;
+    display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+    padding:16px 18px; border-radius:14px; font-size:16px; font-weight:800; text-decoration:none;
+    border:1px solid transparent; cursor:pointer; font-family:inherit; transition:.15s;
   }
-  .btn:last-child{margin-bottom:0}
-  .primary{background:var(--mint); color:#08120d}
-  .primary:hover{filter:brightness(1.07)}
-  .ghost{background:#16212f; color:var(--txt); border-color:var(--line)}
-  .ghost:hover{border-color:var(--mint)}
-  h2{font-size:15px; color:var(--mint); margin:0 0 12px; font-weight:700}
-  ol{margin:0; padding-inline-start:20px; color:var(--dim); font-size:14px; line-height:2}
+  .primary{background:linear-gradient(180deg,var(--red2),var(--red)); color:#fff; box-shadow:0 12px 30px rgba(225,29,46,.35)}
+  .primary:hover{filter:brightness(1.08)}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .ghost{background:#0f1013; color:var(--txt); border-color:var(--line); font-size:14px; padding:14px 12px}
+  .ghost:hover{border-color:var(--red); color:#fff}
+  .hint{color:var(--dim); font-size:12px; margin:12px 0 0; line-height:1.9}
+  ol{margin:0; padding-inline-start:20px; color:var(--dim); font-size:14px; line-height:2.1}
   ol b{color:var(--txt)}
-  .foot{text-align:center; color:#5f7089; font-size:12px; margin-top:18px}
+  .foot{text-align:center; color:#5a6068; font-size:12px; margin-top:20px}
+  .rule{height:1px; background:linear-gradient(90deg,transparent,var(--red),transparent); margin:18px 0; opacity:.5}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <img class="logo" src="assets/ginko/ginko-logo.png" alt="جانكو">
-  <h1>بوت جانكو 🍃</h1>
-  <p class="sub">بوت واتساب لإدارة الجروبات — منشن، حماية، ألعاب، تحميل، ومواعيد الصلاة.</p>
+  <img class="logo" src="assets/ginko/ginko-logo.png" alt="JANKO">
+  <h1>بوت <span>جانكو</span></h1>
+  <p class="sub">اكتب رقمك، اضغط تنصيب، والبوت يشتغل على رقمك.<br>منشن • حماية • ألعاب • تحميل • مواعيد الصلاة</p>
 
   <div class="card">
-    <h2>ابدأ دلوقتي</h2>
-    <a class="btn primary" href="https://wa.me/201210558153?text=%2E%D8%A7%D9%88%D8%A7%D9%85%D8%B1">💬 كلّم البوت على واتساب</a>
-    <a class="btn ghost" href="https://wa.me/201210558153?text=%2E%D8%A7%D9%88%D8%A7%D9%85%D8%B1">📂 جرّب الأوامر</a>
-    <a class="btn ghost" href="https://whatsapp.com/channel/0029Vb8XvtLCxoAsw8noeP1J">📢 قناة واتساب</a>
-    <a class="btn ghost" href="https://youtube.com/@al_professor-555">▶️ قناة يوتيوب</a>
-    <a class="btn ghost" href="https://t.me/The_The_Professor_Professor">✈️ تليجرام</a>
-    <a class="btn ghost" href="https://t.me/aguthjkkyj">✈️ جروب تليجرام</a>
-    <a class="btn ghost" href="https://wa.me/201026091617">👑 كلّم المطور</a>
+    <h2>التنصيب</h2>
+    <label for="phone">رقم الواتساب</label>
+    <div class="field">
+      <input class="code" id="code" value="+20" inputmode="tel" aria-label="كود الدولة">
+      <input id="phone" type="tel" inputmode="numeric" placeholder="1xxxxxxxxx" aria-label="رقم الواتساب">
+    </div>
+    <button class="btn primary" id="install">⚡ تنصيب</button>
+    <p class="hint">هيتفتح واتساب على رقم البوت ومعاه أمر التنصيب ورقمك. ابعت الرسالة وهتستلم الخطوات.</p>
   </div>
 
   <div class="card">
-    <h2>إزاي تضيفه لجروبك؟</h2>
+    <h2>الروابط</h2>
+    <div class="row">
+      <a class="btn ghost" href="https://wa.me/201210558153?text=%2E%D8%A7%D9%88%D8%A7%D9%85%D8%B1">💬 البوت</a>
+      <a class="btn ghost" href="https://whatsapp.com/channel/0029Vb8XvtLCxoAsw8noeP1J">📢 قناة واتساب</a>
+      <a class="btn ghost" href="https://youtube.com/@al_professor-555">▶️ يوتيوب</a>
+      <a class="btn ghost" href="https://t.me/The_The_Professor_Professor">✈️ تليجرام</a>
+      <a class="btn ghost" href="https://t.me/aguthjkkyj">👥 جروب تليجرام</a>
+      <a class="btn ghost" href="https://wa.me/201026091617">👑 المطور</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>بعد التنصيب</h2>
     <ol>
-      <li>احفظ رقم البوت <b>+20 121 055 8153</b>.</li>
-      <li>افتح جروبك وضيفه من <b>إضافة عضو</b>.</li>
-      <li>خليه <b>أدمن</b>، واكتب <b>.اوامر</b>.</li>
+      <li>افتح واتساب من الرسالة اللي هتوصلك.</li>
+      <li>تابع القناة عشان تكمّل.</li>
+      <li>ضيف البوت لجروبك وخليه <b>أدمن</b>.</li>
+      <li>اكتب <b>.اوامر</b> في الجروب.</li>
     </ol>
   </div>
 
+  <div class="rule"></div>
   <p class="foot">🍃 جانكو • JANKO</p>
 </div>
+
+<script>
+  (function(){
+    var code = document.getElementById('code');
+    var phone = document.getElementById('phone');
+    var btn = document.getElementById('install');
+    function digits(s){ return (s||'').replace(/[^0-9]/g,''); }
+    btn.addEventListener('click', function(){
+      var cc = digits(code.value) || '20';
+      var n = digits(phone.value).replace(/^0+/, '');
+      if(n.length < 7){
+        phone.focus();
+        phone.style.borderColor = '#e11d2e';
+        return;
+      }
+      var full = cc + n;
+      var text = encodeURIComponent('.تنصيب ' + full);
+      window.location.href = 'https://wa.me/201210558153?text=' + text;
+    });
+  })();
+</script>
 </body>
 </html>
